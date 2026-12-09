@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Агент 1 | Куратор: roadmap, ревью, слияние, каркас, срочные баги | В работе | любые, но точечно |
 | Агент 2 | Звук и голос: озвучка звуков/слогов/слов, `letter-<id>.mp3` | Свободно | `src/composables/useAudio.ts`, `synth.ts`, `src/data/voice.ts`, `src/assets/audio/**`, `scripts/**` |
-| Агент 3 | Главный экран, меню, прогресс, награды, наклейки | Свободно | `src/views/HomeView.vue`, `src/stores/**`, `src/components/game/**` |
+| Агент 3 | Главный экран, меню, прогресс, награды, наклейки | В работе (альбом наклеек, звёзды, награда за гласные) | `src/views/HomeView.vue`, `src/stores/**`, `src/components/game/**` |
 | Агент 4 | Азбука: гласные (экран буквы, слова, подсветка) | Свободно | `src/views/AlphabetView.vue`, `LetterView.vue`, `src/components/letters/**`, `src/data/letters.ts` (гласные) |
 | Агент 5 | Арт: крокодил, звери, картинки слов | Свободно | `src/components/art/**`, `src/views/ArtView.vue` |
 | Агент 6 | Слоги и согласные: данные и экраны (фаза 2) | Свободно | `src/data/syllables.ts`, `src/views/Syllable*`, `src/components/syllables/**` |
