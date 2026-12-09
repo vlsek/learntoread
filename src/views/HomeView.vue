@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import Crocodile from '@/components/art/Crocodile.vue'
+import StarCounter from '@/components/game/StarCounter.vue'
 import { useAudio } from '@/composables/useAudio'
 import { onMounted } from 'vue'
 
@@ -9,7 +10,8 @@ onMounted(() => audio.greetOnce())
 </script>
 
 <template>
-  <main class="flex h-full flex-col items-center justify-center gap-6 p-6">
+  <main class="relative flex h-full flex-col items-center justify-center gap-6 p-6">
+    <RouterLink to="/stickers" class="absolute right-4 top-4" aria-label="Альбом наклеек"><StarCounter /></RouterLink>
     <Crocodile mood="happy" :mouth="0.2" class="h-44 w-60" />
     <div class="flex w-full max-w-3xl flex-col gap-6 sm:flex-row">
       <!-- Ребёнок не читает: у кнопок нет текста, только огромный значок и цвет. Подписи — для родителей и скринридера. -->

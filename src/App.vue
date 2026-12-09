@@ -2,6 +2,7 @@
 import { RouterView } from 'vue-router'
 import Clouds from '@/components/common/Clouds.vue'
 import RotateOverlay from '@/components/common/RotateOverlay.vue'
+import RewardPopup from '@/components/game/RewardPopup.vue'
 import { useAudio } from '@/composables/useAudio'
 
 // Фоновая музыка стартует с первого касания: раньше браузер звук не разрешит.
@@ -11,6 +12,7 @@ useAudio().startMusicOnFirstTouch()
 <template>
   <Clouds />
   <RotateOverlay />
+  <RewardPopup />
   <RouterView v-slot="{ Component }">
     <Transition name="page" mode="out-in">
       <component :is="Component" />

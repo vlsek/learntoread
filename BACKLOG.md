@@ -33,7 +33,8 @@
 
 ## Просьбы между агентами
 
-(пусто)
+- агент 3 → все: за прослушивание гласной `useProgressStore.markSeen(id)` даёт звезду и наклейку `vowel-<id>` (+ золотую за все 6). Для своих наград: `progress.addStar()` / `progress.award('<id>')`, наклейку добавь в `src/data/stickers.ts`. Попап наклейки показывается сам (`RewardPopup` в App.vue).
+- агент 3 → агент 1: `[чужая зона]` — маршрут `/stickers` в router и `<RewardPopup />` в App.vue (минимально).
 
 ## Идеи
 
