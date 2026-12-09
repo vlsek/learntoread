@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    @apply font-kids font-extrabold text-slate-800 antialiased;
+    background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #fef9c3 100%);
+    /* Игра для маленьких пальцев: без выделения текста и двойного тапа-зума */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior: none;
+  }
+}
+
+@layer components {
+  /* Огромная «объёмная» детская кнопка */
+  .btn-kid {
+    @apply relative flex items-center justify-center gap-4 rounded-blob
+      px-10 py-8 text-5xl font-black text-white
+      transition-transform duration-100 ease-out
+      focus:outline-none focus-visible:ring-8 focus-visible:ring-white/80;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-kid:active {
+    transform: translateY(8px);
+    @apply shadow-kid-pressed;
+  }
+
+  .btn-round {
+    @apply flex h-20 w-20 shrink-0 items-center justify-center rounded-full
+      bg-white text-4xl shadow-lg transition-transform duration-100
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-kid;
+  }
+
+  .btn-round:active {
+    transform: scale(0.9);
+  }
+}
+
+/* Общая анимация «живых» зверей в полный рост (src/components/art/animals/*) */
+.fig-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fig-blink 4.4s var(--phase, 0s) infinite;
+}
+@keyframes fig-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(0.08); }
+}
+.fig-breathe {
+  transform-box: view-box;
+  transform-origin: 80px 156px;
+  animation: fig-breathe 3.4s ease-in-out var(--phase, 0s) infinite;
+}
+@keyframes fig-breathe {
+  50% { transform: scale(1.015, 1.03); }
+}
+/* Хвост: задайте transform-origin своим style, например style="transform-origin: 40px 120px" */
+.fig-tail {
+  transform-box: view-box;
+  animation: fig-tail 2.4s ease-in-out var(--phase, 0s) infinite;
+}
+@keyframes fig-tail {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+.fig-happy {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fig-hop 0.7s ease-in-out infinite;
+}
+.fig-happy .fig-tail { animation-duration: 0.6s; }
+@keyframes fig-hop {
+  50% { transform: translateY(-4px) rotate(-1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fig-blink, .fig-breathe, .fig-tail, .fig-happy { animation: none; }
+}
+
+/* Подсказка малышу: если долго не трогает, предметы, которые можно взять, мягко светятся. */
+.hint-idle svg g[style*='grab'] {
+  animation: hint-glow 1.1s ease-in-out infinite;
+}
+@keyframes hint-glow {
+  50% {
+    filter: drop-shadow(0 0 7px #fde047) drop-shadow(0 0 3px #fff);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint-idle svg g[style*='grab'] {
+    animation: none;
+  }
+}
+
+/* Искорка под пальцем (SequenceView) */
+.tap-spark {
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: -1.1rem 0 0 -1.1rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff 0 18%, #fde047 19% 40%, rgba(253, 224, 71, 0) 70%);
+  animation: tap-spark 0.65s ease-out forwards;
+}
+@keyframes tap-spark {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tap-spark {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Подсказка жеста: рука показывает короткое движение перетаскивания. */
+.hint-hand {
+  margin-left: -1.45rem;
+  color: #334155;
+  font-size: 2.9rem;
+  filter: drop-shadow(0 3px 2px rgb(255 255 255 / 85%));
+  animation: hint-hand-drag 1.35s ease-in-out infinite;
+}
+.hint-hand svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+@keyframes hint-hand-drag {
+  0%, 100% { transform: translate(0, -3px) rotate(-14deg); }
+  55% { transform: translate(34px, -17px) rotate(5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint-hand { animation: none; }
+}
+
+/* Финал уровня: крокодил пританцовывает, а звезда улетает к индикатору прогресса. */
+.crocodile-dance {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: crocodile-dance 720ms ease-in-out infinite;
+}
+@keyframes crocodile-dance {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  25% { transform: translateY(-9px) rotate(5deg); }
+  50% { transform: translateY(1px) rotate(-5deg); }
+  75% { transform: translateY(-6px) rotate(3deg); }
+}
+.level-star-flight {
+  animation: level-star-flight 1.25s cubic-bezier(.2,.75,.25,1) 250ms both;
+}
+@keyframes level-star-flight {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  68% { transform: translateY(-30vh) scale(.72); opacity: 1; }
+  100% { transform: translateY(-39vh) scale(.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crocodile-dance, .level-star-flight { animation: none; }
+}
+
+/* Смена заданий: короткий сдвиг и растворение вместо резкого скачка сцены. */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateX(22px) scale(.985);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateX(-22px) scale(.985);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active, .page-leave-active { transition-duration: 1ms; }
+  .page-enter-from, .page-leave-to { transform: none; }
+}
