@@ -4,8 +4,15 @@ export interface MouthShape {
   w: number
   /** Раскрытие рта по вертикали (полуось, 0…1). */
   h: number
-  /** Язык: back — отодвинут (Ы), none — не показываем. */
-  tongue?: 'back' | 'none'
+  /** Губы: round — кружок (О, У), spread — растянуты (И, Э, Ы). По умолчанию round. */
+  lips?: 'round' | 'spread'
+  /** Показывать зубы (когда рот растянут). */
+  teeth?: boolean
+  /**
+   * Язык: low — лежит внизу (А, Э), front — плоско у нижних зубов (И),
+   * back — отодвинут и поднят горкой (Ы), none — не показываем.
+   */
+  tongue?: 'low' | 'front' | 'back' | 'none'
 }
 
 export interface LetterWord {

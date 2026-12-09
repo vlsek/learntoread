@@ -79,7 +79,9 @@ onBeforeUnmount(() => {
         <Crocodile x="215" y="40" width="215" height="160" mood="happy" :mouth="talking ? letter.mouth.h : 0" />
       </g>
       <foreignObject x="215" y="205" width="215" height="110">
-        <LetterMouth :shape="letter.mouth" :active="talking" />
+        <div class="flex h-full w-full items-center justify-center">
+          <LetterMouth :shape="letter.mouth" :active="talking" class="h-full w-auto" />
+        </div>
       </foreignObject>
       <foreignObject x="14" y="240" width="180" height="70">
         <button class="btn-round h-16 w-16 bg-sunny text-4xl" aria-label="Послушать" @pointerdown="sing"><Icon name="sound" /></button>
