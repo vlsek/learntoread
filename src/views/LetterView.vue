@@ -4,8 +4,10 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import Crocodile from '@/components/art/Crocodile.vue'
 import Icon from '@/components/common/Icon.vue'
 import LetterMouth from '@/components/letters/LetterMouth.vue'
+import WordCard from '@/components/letters/WordCard.vue'
 import { useAudio } from '@/composables/useAudio'
 import { VOWELS, letterById } from '@/data/letters'
+import type { LetterWord } from '@/types/letters'
 import { useProgressStore } from '@/stores/useProgressStore'
 
 /**
@@ -21,7 +23,10 @@ const progress = useProgressStore()
 const letter = computed(() => letterById(String(route.params.id)) ?? VOWELS[0])
 const idx = computed(() => VOWELS.findIndex((l) => l.id === letter.value.id))
 const talking = ref(false)
+/** Слово, которое сейчас звучит: его буква подсвечена. */
+const activeWord = ref<string | null>(null)
 let timer = 0
+let wordTimer = 0
 
 async function sing(): Promise<void> {
   window.clearTimeout(timer)
@@ -32,13 +37,26 @@ async function sing(): Promise<void> {
   timer = window.setTimeout(() => (talking.value = false), 400)
 }
 
+/** Тап на слово-картинку: голос называет слово, буква в нём подсвечивается. */
+async function sayWord(w: LetterWord): Promise<void> {
+  window.clearTimeout(wordTimer)
+  activeWord.value = w.id
+  // TODO(агент 2): записать word-<id>.mp3; пока читает синтез.
+  await audio.sayLine(`word-${w.id}`, w.word)
+  wordTimer = window.setTimeout(() => (activeWord.value = null), 700)
+}
+
 function go(step: number): void {
   const next = VOWELS[(idx.value + step + VOWELS.length) % VOWELS.length]
   talking.value = false
+  activeWord.value = null
   void router.replace(`/abc/${next.id}`)
 }
 
-onBeforeUnmount(() => window.clearTimeout(timer))
+onBeforeUnmount(() => {
+  window.clearTimeout(timer)
+  window.clearTimeout(wordTimer)
+})
 </script>
 
 <template>
@@ -51,7 +69,7 @@ onBeforeUnmount(() => window.clearTimeout(timer))
       </div>
     </div>
 
-    <svg viewBox="0 0 440 320" class="w-full max-w-3xl flex-1" role="img" :aria-label="`Буква ${letter.upper}`">
+    <svg viewBox="0 0 440 320" class="min-h-0 w-full max-w-3xl flex-1" role="img" :aria-label="`Буква ${letter.upper}`">
       <g class="cursor-pointer" @pointerdown="sing">
         <rect x="14" y="30" width="180" height="200" rx="36" :fill="letter.color" />
         <text x="104" y="170" text-anchor="middle" font-size="130" font-weight="900" fill="#fff">{{ letter.upper }}</text>
@@ -67,5 +85,16 @@ onBeforeUnmount(() => window.clearTimeout(timer))
         <button class="btn-round h-16 w-16 bg-sunny text-4xl" aria-label="Послушать" @pointerdown="sing"><Icon name="sound" /></button>
       </foreignObject>
     </svg>
+
+    <div class="flex w-full max-w-3xl items-stretch justify-center gap-3">
+      <WordCard
+        v-for="w in letter.words"
+        :key="`${letter.id}-${w.id}`"
+        :word="w"
+        :color="letter.color"
+        :active="activeWord === w.id"
+        @tap="sayWord(w)"
+      />
+    </div>
   </main>
 </template>

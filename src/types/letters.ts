@@ -9,6 +9,8 @@ export interface MouthShape {
 }
 
 export interface LetterWord {
+  /** Латиницей (arbuz, aist…): имя озвучки `word-<id>.mp3` и картинки `art/words/<id>.vue`. */
+  id: string
   /** Слово без чтения: ребёнку его читает голос. */
   word: string
   /** Слог/звук выделяем цветом (индекс буквы в слове). */
