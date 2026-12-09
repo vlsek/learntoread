@@ -10,6 +10,14 @@ import { wordArt } from '@/components/letters/wordArt'
 
 const wordItems = ALL_LETTERS.flatMap((l) => l.words.map((w) => ({ id: w.id, word: w.word, art: wordArt(w.id) })))
 
+/** Слова на согласные для игр «Кто спрятался» и первых слов: id = имя файла в art/words. */
+const consonantWords: [string, string][] = [
+  ['myach', 'мяч'], ['dom', 'дом'], ['kot', 'кот'], ['sok', 'сок'], ['shar', 'шар'],
+  ['zhuk', 'жук'], ['luk', 'лук'], ['rak', 'рак'], ['mak', 'мак'], ['lev', 'лев'],
+  ['zont', 'зонт'], ['banan', 'банан'], ['grib', 'гриб'], ['chashka', 'чашка'], ['lodka', 'лодка'],
+]
+const consonantItems = consonantWords.map(([id, word]) => ({ id, word, art: wordArt(id) }))
+
 const animals: AnimalKind[] = ['bear', 'bunny', 'cat', 'dog', 'panda', 'frog', 'monkey', 'pig', 'tiger', 'chick', 'lion', 'mouse', 'elephant']
 
 const vehicles: { kind: VehicleKind; color: string; shade: string }[] = [
@@ -28,6 +36,14 @@ const vehicles: { kind: VehicleKind; color: string; shade: string }[] = [
 
 <template>
   <main class="mx-auto max-w-5xl p-6">
+    <h2 class="mb-2 text-xl font-bold">Слова на согласные</h2>
+    <div class="mb-6 grid grid-cols-3 gap-3 sm:grid-cols-5">
+      <figure v-for="w in consonantItems" :key="w.id" class="rounded-2xl bg-white/70 p-1 text-center">
+        <component :is="w.art" v-if="w.art" class="h-auto w-full" />
+        <div v-else class="flex aspect-[4/3] items-center justify-center text-sm opacity-50">нет</div>
+        <figcaption class="text-sm font-semibold">{{ w.word }}</figcaption>
+      </figure>
+    </div>
     <h2 class="mb-2 text-xl font-bold">Слова-картинки (гласные)</h2>
     <div class="mb-6 grid grid-cols-3 gap-3 sm:grid-cols-6">
       <figure v-for="w in wordItems" :key="w.id" class="rounded-2xl bg-white/70 p-1 text-center">
